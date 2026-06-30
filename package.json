@@ -1,0 +1,15 @@
+{
+  "name": "espacecollective-live-audit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "audit": "node scripts/live-shopify-audit.mjs",
+    "audit:headed": "HEADLESS=false node scripts/live-shopify-audit.mjs",
+    "install:browsers": "playwright install chromium"
+  },
+  "devDependencies": {
+    "playwright": "latest"
+  }
+}

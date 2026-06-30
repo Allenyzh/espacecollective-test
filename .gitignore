@@ -1,0 +1,6 @@
+node_modules/
+.pnpm-store/
+reports/
+.DS_Store
+npm-debug.log*
+pnpm-debug.log*
