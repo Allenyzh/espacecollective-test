@@ -7,9 +7,10 @@
   "scripts": {
     "audit": "node scripts/live-shopify-audit.mjs",
     "audit:headed": "HEADLESS=false node scripts/live-shopify-audit.mjs",
-    "install:browsers": "playwright install chromium"
+    "install:browsers": "playwright install chromium",
+    "publish:report-branch": "node scripts/publish-report-branch.mjs"
   },
   "devDependencies": {
-    "playwright": "latest"
+    "playwright": "1.61.1"
   }
 }

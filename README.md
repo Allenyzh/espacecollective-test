@@ -37,6 +37,29 @@ Open that file in a browser to review the dynamic HTML report. The raw JSON data
 reports/results.json
 ```
 
+## Publish Report Branch
+
+The static report can be published to a dedicated git branch that contains only report output:
+
+```bash
+pnpm run audit
+pnpm run publish:report-branch
+```
+
+By default this updates a local `reports` branch. In GitHub Actions the same script pushes to the repository using `GITHUB_TOKEN`.
+
+## GitHub Actions
+
+The workflow at `.github/workflows/audit-report.yml` can be run from the GitHub Actions tab with the **Run workflow** button. It will:
+
+- install dependencies with `pnpm`
+- install Playwright Chromium
+- run the safe live audit
+- upload the generated report as a workflow artifact
+- force-update the `reports` branch with `reports/index.html`, `reports/results.json`, screenshots, and metadata
+
+To serve the latest report with GitHub Pages, configure Pages to deploy from the `reports` branch and the root folder.
+
 ## Configuration
 
 Environment variables:

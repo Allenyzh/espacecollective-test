@@ -1,0 +1,78 @@
+name: Generate Live Shopify Audit Report
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: Site URL to audit
+        required: true
+        default: https://espacecollective.com/
+      max_pages:
+        description: Maximum same-origin pages to audit
+        required: true
+        default: '8'
+      report_branch:
+        description: Branch that stores the static report
+        required: true
+        default: reports
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/audit-report.yml
+      - package.json
+      - pnpm-lock.yaml
+      - scripts/**
+      - templates/**
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-shopify-audit-report
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Audit live site and publish report branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      TARGET_URL: ${{ github.event.inputs.target_url || 'https://espacecollective.com/' }}
+      MAX_PAGES: ${{ github.event.inputs.max_pages || '8' }}
+      REPORT_BRANCH: ${{ github.event.inputs.report_branch || 'reports' }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Check out source branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Enable pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@11.9.0 --activate
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run safe live audit
+        run: pnpm run audit
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-shopify-audit-report
+          path: reports/
+          if-no-files-found: error
+
+      - name: Publish report branch
+        run: pnpm run publish:report-branch
