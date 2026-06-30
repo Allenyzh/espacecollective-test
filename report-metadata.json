@@ -1,0 +1,12 @@
+{
+  "publishedAt": "2026-06-30T14:59:57.088Z",
+  "reportBranch": "reports",
+  "sourceBranch": "main",
+  "sourceCommit": "1a2dc4d4827a",
+  "targetUrl": "https://espacecollective.com/",
+  "pagesTested": 8,
+  "averageScore": 80,
+  "runId": "28453960222",
+  "runAttempt": "1",
+  "workflow": "Generate Live Shopify Audit Report"
+}
